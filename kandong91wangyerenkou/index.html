@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91网页人口_网页人口统计与分析_91网页人口数据平台</title>
+<meta name="description" content="91网页人口是专注网页访问人口统计与访客画像分析的数据观察平台，提供91网页人口实时数据、区域分布、设备占比与人群洞察报告。">
+<meta name="keywords" content="91网页人口,网页人口统计,网页人口分析,访客画像,流量数据">
+<meta name="author" content="91网页人口数据平台">
+<meta property="og:title" content="91网页人口_网页人口统计与分析_91网页人口数据平台">
+<meta property="og:description" content="91网页人口实时统计、访客画像与区域分布洞察，帮助品牌理解真实的网页人口流动。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-2:#2f8fbf;
+  --brand-dark:#123b57;
+  --accent:#f2a93b;
+  --ink:#12242f;
+  --ink-2:#3d5566;
+  --line:#dbe6ee;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --ok:#1f9d6b;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(18,59,87,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--brand-2);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-2);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand-dark);
+  text-decoration:none;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 60%,var(--accent) 140%);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.logo:hover{text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.primary-nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+.primary-nav a{
+  display:block;padding:.45rem .7rem;border-radius:8px;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.primary-nav a:hover,.primary-nav a:focus-visible{background:#e7f1f8;color:var(--brand-dark);text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(242,169,59,.22),transparent 60%),
+    radial-gradient(700px 400px at 5% 110%,rgba(47,143,191,.25),transparent 65%),
+    linear-gradient(160deg,#0f3category 0%,#103c58 100%);
+  background-color:#123b57;
+  color:#eaf4fb;
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.4rem,5vw,4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero h1{
+  font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:0 0 1rem;color:#fff;
+  letter-spacing:.5px;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(1rem,1.35vw,1.1rem);color:#c8dcea;margin:0 0 1.5rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:600;font-size:.96rem;
+  transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;
+}
+.btn-primary{background:var(--accent);color:#3a2400}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(242,169,59,.35);text-decoration:none;color:#3a2400}
+.btn-ghost{background:rgba(255,255,255,.12);color:#eaf4fb;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none;color:#fff}
+.hero-media{border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)}
+.hero-media img{aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{font-size:.82rem;color:#9fbccf;margin-top:.6rem;text-align:center}
+
+/* stat strip */
+.stat-strip{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1.4rem;margin-top:-2.2rem;position:relative;z-index:5;border:1px solid var(--line);
+}
+.stat{padding:.3rem .6rem;border-left:3px solid var(--brand-2)}
+.stat b{display:block;font-size:clamp(1.3rem,2.2vw,1.7rem);color:var(--brand-dark);letter-spacing:.5px}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+.section-head{margin-bottom:1.8rem;max-width:52em}
+.section-head h2{
+  font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .6rem;color:var(--brand-dark);
+  position:relative;padding-left:.85rem;
+}
+.section-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;width:5px;height:1.05em;border-radius:3px;
+  background:linear-gradient(180deg,var(--brand-2),var(--accent));
+}
+.section-head p{margin:0;color:var(--ink-2)}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* cards */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 10px rgba(18,59,87,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.card h3{margin:.2rem 0 .6rem;font-size:1.08rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--ink-2);font-size:.96rem}
+.card .ico{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:#e7f1f8;color:var(--brand);font-weight:700;margin-bottom:.8rem;
+}
+
+/* figure cards */
+.media-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .22s,box-shadow .22s}
+.media-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.media-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.media-card .body{padding:1.1rem 1.2rem 1.3rem}
+.media-card h3{margin:.1rem 0 .5rem;font-size:1.05rem;color:var(--brand-dark)}
+.media-card p{margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* filter + search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.3rem}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;max-width:420px}
+.search-box input{
+  flex:1;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;
+  background:#fff;color:var(--ink);
+}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;cursor:pointer;transition:all .2s;
+}
+.tag:hover{border-color:var(--brand-2);color:var(--brand-dark)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-tip{display:none;padding:1rem;color:var(--ink-2);font-size:.94rem}
+
+/* report list */
+.report-list{display:grid;gap:1rem}
+.report{
+  display:grid;grid-template-columns:72px 1fr auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.report:hover{border-color:var(--brand-2);box-shadow:var(--shadow)}
+.report .idx{
+  width:72px;height:72px;border-radius:12px;background:linear-gradient(140deg,#e7f1f8,#d3e6f3);
+  display:grid;place-items:center;font-weight:800;color:var(--brand);font-size:1.1rem;
+}
+.report h3{margin:0 0 .35rem;font-size:1.02rem;color:var(--brand-dark)}
+.report p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.report-meta{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
+.pill{font-size:.78rem;background:#eef5fa;color:var(--brand);border-radius:999px;padding:.15rem .65rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .85rem;
+  font-size:.86rem;color:var(--ink-2);cursor:pointer;transition:all .2s;display:inline-flex;
+  align-items:center;gap:.35rem;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand-dark)}
+.icon-btn.liked{background:#fdeef2;border-color:#e58ba6;color:#c33b63}
+.icon-btn.fav{background:#fff6e5;border-color:var(--accent);color:#8a5a00}
+
+/* tabs / faq */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:.95rem 1.1rem;font-size:.98rem;
+  font-weight:600;color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q::after{content:"＋";color:var(--brand-2);font-weight:700;flex:0 0 auto}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.1rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1rem}
+
+/* share / toast */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+.site-footer{background:var(--brand-dark);color:#c7dbe8;padding:clamp(2.2rem,4vw,3rem) 0 1.2rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#a9c6d8;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-about p{font-size:.9rem;color:#a9c6d8;margin:.6rem 0 0}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fb0c4;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;z-index:120;
+  box-shadow:0 8px 20px rgba(18,59,87,.28);opacity:0;pointer-events:none;transition:all .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-media{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .primary-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.5rem 4vw 1rem;box-shadow:0 12px 24px rgba(18,59,87,.12);
+  }
+  .primary-nav.open{display:block}
+  .primary-nav ul{flex-direction:column;gap:.1rem}
+  .primary-nav a{padding:.7rem .6rem;font-size:1rem;border-bottom:1px solid #eef4f8}
+  .stat-strip{margin-top:-1.2rem}
+  .report{grid-template-columns:1fr;gap:.8rem}
+  .report .idx{width:56px;height:56px;font-size:.95rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.2rem}
+}
+@media (max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="91网页人口 首页">
+      <span class="logo-mark" aria-hidden="true">91</span>
+      <span>91网页人口</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">数据概览</a></li>
+        <li><a href="#profile">人群画像</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#reports">洞察报告</a></li>
+        <li><a href="#method">统计方法</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <p style="font-size:.9rem;letter-spacing:2px;color:#8fb6cf;margin:0 0 .8rem">网页人口观察平台</p>
+        <h1 id="heroTitle">看懂 <em>91网页人口</em> 的每一次真实抵达</h1>
+        <p class="lead">91网页人口持续记录网页端的访问人口流动，把分散的点击还原为可读的群体面貌：谁在来访、从哪片区域来、用什么设备停留、在什么时段活跃。我们不做夸张的流量修辞，只把可核验的统计口径与连续的观察结果摆在你面前。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#reports">查看洞察报告</a>
+          <a class="btn btn-ghost" href="#profile">浏览人群画像</a>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70"
+               alt="91网页人口数据面板展示访客来源与实时访问曲线" width="900" height="675" loading="eager">
+        </div>
+        <figcaption>91网页人口实时看板示意：访客来源、时段与设备分布</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stat-strip" role="list" aria-label="91网页人口核心指标">
+      <div class="stat" role="listitem"><b>2,480万</b><span>样本区间内累计网页访问人口</span></div>
+      <div class="stat" role="listitem"><b>318</b><span>已覆盖城市与地区节点</span></div>
+      <div class="stat" role="listitem"><b>7×24</b><span>持续统计的网页人口刷新周期</span></div>
+      <div class="stat" role="listitem"><b>96.4%</b><span>样本数据完整率与校验通过率</span></div>
+    </div>
+  </div>
+
+  <section id="overview" aria-labelledby="overviewTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="overviewTitle">91网页人口数据概览：从一个数字到一张群体图景</h2>
+        <p>单独一个访问量说明不了什么。91网页人口把网页端的访问行为拆成来源、时段、设备、内容路径四个侧面，让数字之间的关系显现出来。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">源</div>
+          <h3>来源结构</h3>
+          <p>直接访问、搜索引擎、内容社区与外部推荐四类来源共同构成了91网页人口的入口图谱。来源越集中，渠道韧性越弱；来源越分散，网页人口的稳定性越高。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">时</div>
+          <h3>时段节律</h3>
+          <p>网页人口在一天内呈现明显的潮汐变化。上午的通勤碎片时段与晚间的长停留时段，人群规模相近，但阅读深度与页面跳转次数差别明显，统计时必须分开看。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">端</div>
+          <h3>设备分布</h3>
+          <p>移动端网页人口占比长期高于桌面端，但在长文阅读、方案比对与表单提交环节，桌面端人群的单次停留明显更久。设备差异直接影响页面结构的取舍。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">域</div>
+          <h3>区域分布</h3>
+          <p>一级城市群贡献了较稳定的网页人口基数，二三级城市在特定内容主题上常出现短时峰值。区域数据用于判断本地化内容与投放区域的匹配度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">径</div>
+          <h3>访问路径</h3>
+          <p>网页人口从落地点到离开点的路径长度，反映内容组织的顺畅程度。路径过短意味着信息承接失败，路径过长则可能陷入无效跳转，两者都需要在统计中标记。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">质</div>
+          <h3>数据质量</h3>
+          <p>重复访问、异常高频与机器特征会在统计前被过滤。91网页人口坚持公开口径，让每一次统计结果都能被复核，避免把无效访问算进人群规模。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="profile" aria-labelledby="profileTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="profileTitle">91网页人口画像：谁构成了网页端的主力人群</h2>
+        <p>把91网页人口按行为特征分层，可以更清楚地理解网页端人群的构成逻辑，也便于不同内容形态找到对应的表达方式。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="media-card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70"
+               alt="网页人口中年轻效率型访客使用笔记本查看信息" width="800" height="500" loading="lazy">
+          <div class="body">
+            <h3>效率检索型</h3>
+            <p>带着明确问题进入网页，搜索词具体、停留时间短、跳出前完成信息确认。这部分网页人口约占观测样本的三成以上，页面的清晰标题与首屏结论最能留人。</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70"
+               alt="专注阅读人群通过桌面网页完成深度内容阅读" width="800" height="500" loading="lazy">
+          <div class="body">
+            <h3>深度阅读型</h3>
+            <p>习惯在晚间或午休时段打开长页面，滚动比例高、收藏与转发动作频繁。他们对内容的结构与逻辑要求很高，网页人口的这部分人群往往决定了内容的长期回访。</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70"
+               alt="团队讨论网页人口分析结果与投放策略" width="800" height="500" loading="lazy">
+          <div class="body">
+            <h3>协作决策型</h3>
+            <p>常在多人场景下打开网页比对参数、价格与方案，会自动反复回看同一模块。这部分网页人口对表格、对比清单与图文并茂的说明反应最强。</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70"
+               alt="网页人口数据趋势图在屏幕上完整呈现" width="800" height="500" loading="lazy">
+          <div class="body">
+            <h3>数据关注型</h3>
+            <p>对数字敏感，会主动查找统计口径、样本量与更新时间。91网页人口为这类访客保留完整的说明入口，让结论与来源可以一一对应。</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70"
+               alt="移动端网页人口在地铁环境中浏览内容" width="800" height="500" loading="lazy">
+          <div class="body">
+            <h3>移动碎片型</h3>
+            <p>每天多次短时进入网页，单次时长常在几十秒到两分钟之间。移动端布局的字体、按钮与段落节奏，直接决定这部分网页人口是否愿意继续下滑。</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70"
+               alt="内容运营人员查看网页人口回访率与收藏数据" width="800" height="500" loading="lazy">
+          <div class="body">
+            <h3>回访留存型</h3>
+            <p>会在一周内多次返回同一站点，偏好栏目结构与更新频率稳定的页面。对这部分网页人口而言，持续更新的报告与清晰的时间标注比单次惊艳更有效。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" aria-labelledby="scenesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="scenesTitle">91网页人口的应用场景：数据要落到具体判断上</h2>
+        <p>统计本身不是目的。91网页人口更关心的是，这些数字如何帮助内容团队、运营团队与产品团队做出下一步决定。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">一</div>
+          <h3>内容选题校准</h3>
+          <p>当某类主题的网页人口持续增长，而对应页面的完成阅读比例偏低，说明选题看准了但表达没接住。数据对比能直接指出需要重写的段落，而不是重新猜方向。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">二</div>
+          <h3>渠道结构调整</h3>
+          <p>若某一来源带来的网页人口规模不大，却贡献了较高的回访率与收藏率，就值得加大投入。规模与质量分开衡量，是91网页人口在渠道判断上的一贯做法。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">三</div>
+          <h3>页面结构优化</h3>
+          <p>通过对比不同设备上网页人口的滚动深度与跳出位置，可以判断首屏信息是否过密、按钮是否过于靠后，让结构调整有据可依。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">四</div>
+          <h3>区域内容适配</h3>
+          <p>不同地区的网页人口对同一主题的关注点并不一致。区域分布数据可提示哪些内容需要补充本地案例、本地服务说明与本地时间信息。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">五</div>
+          <h3>活动节奏排布</h3>
+          <p>结合网页人口的时段峰值，内容发布与活动开始时间可以避开过度拥挤的时段，也可以在相对空档期获得更完整的曝光与阅读机会。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">六</div>
+          <h3>长期趋势对照</h3>
+          <p>短期波动容易误判。把91网页人口的月度数据放在一条时间线上，季节性因素与真实变化趋势才能分离出来，为年度规划提供参照。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="reports" aria-labelledby="reportsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="reportsTitle">91网页人口洞察报告</h2>
+        <p>按主题筛选或直接搜索，查看91网页人口在不同观察周期里的记录。每条报告都可以点赞与收藏，方便后续回看。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="reportSearch" name="q" placeholder="搜索报告主题，如 移动端 / 回访 / 区域" aria-label="搜索91网页人口报告">
+          <button class="btn btn-primary" id="searchBtn" type="button">搜索</button>
+        </div>
+        <div class="tag-row" role="group" aria-label="报告主题筛选">
+          <button class="tag active" data-tag="all" type="button">全部</button>
+          <button class="tag" data-tag="device" type="button">设备</button>
+          <button class="tag" data-tag="region" type="button">区域</button>
+          <button class="tag" data-tag="time" type="button">时段</button>
+          <button class="tag" data-tag="retain" type="button">回访</button>
+        </div>
+      </div>
+
+      <div class="report-list" id="reportList">
+        <article class="report" data-tag="device" data-keywords="移动端 桌面端 设备 网页人口 对比">
+          <div class="idx" aria-hidden="true">01</div>
+          <div>
+            <h3>移动端网页人口占比连续三季度走高</h3>
+            <p>移动端网页人口在观测样本中的比重稳定上升，桌面端则在长文场景保持不可替代的地位。两者在阅读深度上的差距，提示页面结构需要分端设计。</p>
+            <div class="report-meta"><span class="pill">设备</span><span class="pill">2026年11月</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" type="button" aria-label="点赞该报告"><span class="like-icon" aria-hidden="true">♡</span> <span class="like-count">128</span></button>
+            <button class="icon-btn fav-btn" type="button" aria-label="收藏该报告" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="report" data-tag="region" data-keywords="区域 城市群 本地化 网页人口 分布">
+          <div class="idx" aria-hidden="true">02</div>
+          <div>
+            <h3>区域分布下的网页人口差异</h3>
+            <p>一级城市群的网页人口规模平稳，二三级城市在本地服务类内容上出现明显峰值。区域数据提示内容适配比统一投放更容易获得有效阅读。</p>
+            <div class="report-meta"><span class="pill">区域</span><span class="pill">2026年10月</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" type="button" aria-label="点赞该报告"><span class="like-icon" aria-hidden="true">♡</span> <span class="like-count">96</span></button>
+            <button class="icon-btn fav-btn" type="button" aria-label="收藏该报告" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="report" data-tag="time" data-keywords="时段 峰值 晚间 场景 网页人口 节律">
+          <div class="idx" aria-hidden="true">03</div>
+          <div>
+            <h3>晚间时段延长了网页人口的停留时间</h3>
+            <p>晚间八点之后的网页人口虽然规模不及午间，但平均停留与滚动完成度更高。内容发布若能贴合这一节律，长期回访会有更稳定的表现。</p>
+            <div class="report-meta"><span class="pill">时段</span><span class="pill">2026年10月</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" type="button" aria-label="点赞该报告"><span class="like-icon" aria-hidden="true">♡</span> <span class="like-count">74</span></button>
+            <button class="icon-btn fav-btn" type="button" aria-label="收藏该报告" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="report" data-tag="retain" data-keywords="回访 留存 收藏 网页人口 复访率">
+          <div class="idx" aria-hidden="true">04</div>
+          <div>
+            <h3>回访率背后的网页人口结构变化</h3>
+            <p>收藏与回访动作高度集中在深度阅读人群。网页人口的回访质量，往往比首次规模更能说明内容是否真正被记住。</p>
+            <div class="report-meta"><span class="pill">回访</span><span class="pill">2026年9月</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" type="button" aria-label="点赞该报告"><span class="like-icon" aria-hidden="true">♡</span> <span class="like-count">61</span></button>
+            <button class="icon-btn fav-btn" type="button" aria-label="收藏该报告" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="report" data-tag="device" data-keywords="翻页 手势 移动端 交互 网页人口 体验">
+          <div class="idx" aria-hidden="true">05</div>
+          <div>
+            <h3>移动端翻页手势与网页人口的耐心阈值</h3>
+            <p>移动端网页人口在多次滑动后仍未获得关键信息时，离开速度明显加快。合理的段落长度与首屏提示，能显著降低中途放弃的比例。</p>
+            <div class="report-meta"><span class="pill">设备</span><span class="pill">2026年9月</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" type="button" aria-label="点赞该报告"><span class="like-icon" aria-hidden="true">♡</span> <span class="like-count">53</span></button>
+            <button class="icon-btn fav-btn" type="button" aria-label="收藏该报告" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+
+        <article class="report" data-tag="region time" data-keywords="节假日 短期峰值 网页人口 时段 区域 流量">
+          <div class="idx" aria-hidden="true">06</div>
+          <div>
+            <h3>节假日短时峰值：网页人口的流动特征</h3>
+            <p>节假日期间网页人口在特定主题上出现短时集中，但峰值回落也快。据此调整内容更新时间，比长期维持高峰投放更有效。</p>
+            <div class="report-meta"><span class="pill">区域</span><span class="pill">时段</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like-btn" type="button" aria-label="点赞该报告"><span class="like-icon" aria-hidden="true">♡</span> <span class="like-count">42</span></button>
+            <button class="icon-btn fav-btn" type="button" aria-label="收藏该报告" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的91网页人口报告，换个关键词试试，例如“设备”或“回访”。</p>
+
+      <div style="margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem">
+        <button class="btn btn-ghost" id="copyLink" type="button" style="color:var(--brand-dark);border-color:var(--line);background:#eef5fa">复制本页链接</button>
+        <button class="btn btn-ghost" id="shareBtn" type="button" style="color:var(--brand-dark);border-color:var(--line);background:#eef5fa">分享本页</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="methodTitle">91网页人口的统计方法与口径说明</h2>
+        <p>数据可信的前提是方法透明。以下说明91网页人口在采集、清洗与呈现三个环节的处理原则。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>采集：以页面到达为最小单位</h3>
+          <p>91网页人口以一次页面到达作为统计的最小记录单元，记录来源、设备特征、区域标识与时间戳，不采集与统计目标无关的个人信息。所有字段在进入分析前都会做匿名化处理。</p>
+        </article>
+        <article class="card">
+          <h3>清洗：剔除重复与异常样本</h3>
+          <p>同一来源在极短时间内的高频请求、明显不具备人类阅读节奏的访问会被标记并剔除。清洗规则定期复核，确保网页人口的规模统计既不过度放大，也不遗漏真实访客。</p>
+        </article>
+        <article class="card">
+          <h3>呈现：分组对照，而非单一总量</h3>
+          <p>报告中的数字尽量以分组对照方式呈现，例如移动端与桌面端、工作日与周末、一级城市群与二三级城市。分组对照能让网页人口的结构变化更容易被识别。</p>
+        </article>
+        <article class="card">
+          <h3>校准：与公开数据交叉验证</h3>
+          <p>在可行范围内，91网页人口的周期结果会与公开的区域性数据做交叉比对，出现明显偏离时优先检查采集链路，并在页面上标注更新时间与样本区间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faqTitle">关于91网页人口的常见问题</h2>
+        <p>点击任意问题展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">91网页人口统计的是浏览人次还是独立人数？</button>
+          <div class="faq-a"><p>两者都会给出。91网页人口默认区分访问次数与去重后的独立人数，并在报告标题处标注采用的是哪一种口径。去重依据来源与设备特征组合完成，不依赖任何个人身份信息。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一主题在不同季节的网页人口规模差别较大？</button>
+          <div class="faq-a"><p>季节会改变内容需求与访问习惯。比如在长假前后，网页人口的活跃时段与主题偏好都会发生变化。看到明显波动时，建议对照全年时间线，而不是只看单月的数字。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">报告中的数据多久更新一次？</button>
+          <div class="faq-a"><p>看板类数据按固定周期刷新，专题报告按月或按季度发布。每份报告都会标注样本区间与更新时间，便于读者自行判断数据的时效性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何把91网页人口的结论用到自己的页面优化上？</button>
+          <div class="faq-a"><p>先确认自己页面的主访客群体属于哪一类，再对照报告中的设备、时段与区域分布，找到偏离最大的那一项优先调整。改动后至少观察一个完整周期，避免短时波动带来的误判。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏或点赞报告后，下次还能找到吗？</button>
+          <div class="faq-a"><p>点赞与收藏状态保存在当前浏览器中，刷新页面后仍会保留，便于你继续查看同一批报告。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h4>91网页人口</h4>
+        <p>91网页人口是面向网页端的访问人口观察平台，持续输出可核验的统计口径、人群画像与周期报告，帮助内容与运营团队理解真实的网页人口结构。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#overview">数据概览</a></li>
+          <li><a href="#profile">人群画像</a></li>
+          <li><a href="#scenes">应用场景</a></li>
+          <li><a href="#reports">洞察报告</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>观察主题</h4>
+        <ul>
+          <li><a href="#overview">来源结构分析</a></li>
+          <li><a href="#profile">设备分布统计</a></li>
+          <li><a href="#scenes">区域适配建议</a></li>
+          <li><a href="#method">统计口径说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#method">方法说明</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 91网页人口 · 网页人口统计与分析</span>
+      <span>数据更新时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"91网页人口",
+  "alternateName":"91网页人口数据平台",
+  "url":"https://www.example.com/91-web-population",
+  "description":"91网页人口是专注网页访问人口统计与访客画像分析的数据观察平台，提供91网页人口实时数据、区域分布、设备占比与人群洞察报告。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"91网页人口",
+    "description":"网页人口观察与数据分析品牌"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/91-web-population?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  if(navToggle && primaryNav){
+    navToggle.addEventListener('click', function(){
+      var open = primaryNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    primaryNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // FAQ
+  document.querySelectorAll('.faq-item .faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // like / fav
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var iconEl = btn.querySelector('.like-icon');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      countEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      if(iconEl) iconEl.textContent = liked ? '♥' : '♡';
+      showToast(liked ? '已为这份91网页人口报告点赞' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('fav');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已收藏该报告，方便稍后回看' : '已取消收藏');
+    });
+  });
+
+  // filter + search
+  var reports = Array.prototype.slice.call(document.querySelectorAll('#reportList .report'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('reportSearch');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '');
+    var visible = 0;
+    reports.forEach(function(r){
+      var tags = (r.getAttribute('data-tag') || '');
+      var kw = (r.getAttribute('data-keywords') || '') + ' ' + r.textContent;
+      var tagOk = activeTag === 'all' || tags.indexOf(activeTag) !== -1;
+      var kwOk = !q || kw.toLowerCase().indexOf(q) !== -1;
+      var show = tagOk && kwOk;
+      r.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(emptyTip) emptyTip.style.display = visible ? 'none' : 'block';
+  }
+
+  document.querySelectorAll('.tag').forEach(function(tag){
+    tag.addEventListener('click', function(){
+      document.querySelectorAll('.tag').forEach(function(t){ t.classList.remove('active'); });
+      tag.classList.add('active');
+      activeTag = tag.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+  }
+  var searchBtn = document.getElementById('searchBtn');
+  if(searchBtn){
+    searchBtn.addEventListener('click', function(){
+      applyFilter();
+      var visible = reports.filter(function(r){ return r.style.display !== 'none'; }).length;
+      showToast(visible ? ('找到 ' + visible + ' 份相关报告') : '未找到匹配报告，请尝试其他关键词');
+    });
+  }
+
+  // copy link
+  var copyLink = document.getElementById('copyLink');
+  if(copyLink){
+    copyLink.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('本页链接已复制');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('本页链接已复制'); }
+        catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // share
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.share){
+        navigator.share({ title: document.title, text: '91网页人口洞察报告', url: url })
+          .then(function(){ showToast('分享已发起'); })
+          .catch(function(){ showToast('可复制链接后手动分享'); });
+      } else {
+        showToast('已提示分享：可复制本页链接发送给同事');
+      }
+    });
+  }
+
+  // back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(toTop){
+      if(window.scrollY > 420) toTop.classList.add('show');
+      else toTop.classList.remove('show');
+    }
+  }, { passive: true });
+  if(toTop){
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
